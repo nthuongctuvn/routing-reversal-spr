@@ -136,7 +136,7 @@ with pairing, and the smallest total surge volume.
 
 `results/sndlib/` contains
 
-* `instances/*.json`: one record per instance;
+* `instances.zip`: one record per instance, zipped;
 * `summary.csv`: one row per instance;
 * `algorithm_summary.csv`, `reversible_share.csv`, `per_network.csv`,
   `configuration_A.csv` and `tables.md`: tables produced by step 07;
