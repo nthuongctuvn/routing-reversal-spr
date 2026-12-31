@@ -142,8 +142,20 @@ with pairing, and the smallest total surge volume.
   `configuration_A.csv` and `tables.md`: tables produced by step 07;
 * `fig_sndlib.png`: figure produced by step 06.
 
-Steps 05 to 07 can be rerun on these files without solving the instances
-again.
+Steps 05 to 07 can be rerun without solving the instances again. First
+unpack the instance records from the repository root:
+
+```bash
+cd results/sndlib && unzip instances.zip && cd ../..
+```
+
+Then run
+
+```bash
+python experiments/05_aggregate_results.py
+python experiments/06_make_figure.py
+python experiments/07_make_tables.py
+```
 
 ## License
 
