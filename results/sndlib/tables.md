@@ -47,6 +47,20 @@ uniform 0.00   23.3   39.2   60.0   81.7
         0.02    6.7   22.5   41.7   69.2
 ```
 
+## Results by surge factor beta
+
+```
+capmode               prop                        uniform                        
+beta                   0.5     1.0     2.0    4.0     0.5     1.0     2.0     4.0
+instances            360.0  360.00  360.00  360.0  360.00  360.00  360.00  360.00
+reversible           167.0  309.00  336.00  346.0   51.00  105.00  176.00  266.00
+reversible_pct        46.4   85.80   93.30   96.1   14.20   29.20   48.90   73.90
+networks_reversible   11.0   11.00   11.00   11.0    5.00    6.00    9.00    9.00
+median_s_pairs         3.0    3.00    2.00    1.0    6.00    4.00    5.00    5.00
+median_s_pct           2.2    1.52    0.83    0.4    8.33    6.06    4.35    3.03
+uncongested_pct      100.0  100.00    0.00    0.0  100.00  100.00   90.30   56.40
+```
+
 ## Optimal s* per network (% of uncertain ODs)
 
 ```

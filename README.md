@@ -37,6 +37,12 @@ experiments/
     06_make_figure.py        figure of the study
     07_make_tables.py        tables and summary statistics
     progress.py              progress of steps 03 and 04
+verification/                checks of the statements on small instances
+    check_shortest_path_lemmas.py  contiguity, strong Helly number 3, trace degree 2
+    check_setcover_reduction.py    set cover construction, exact arithmetic
+    check_hardness_reduction.py    reduction from independent set
+    check_cover_formulation.py     per-arc covering formulation of s*
+    graphs.py                      shortest-path helpers
 results/sndlib/              results of the full study
 data/sndlib/                 SNDlib network files (downloaded by step 01)
 ```
@@ -138,9 +144,16 @@ with pairing, and the smallest total surge volume.
 
 * `instances.zip`: one record per instance, zipped;
 * `summary.csv`: one row per instance;
-* `algorithm_summary.csv`, `reversible_share.csv`, `per_network.csv`,
-  `configuration_A.csv` and `tables.md`: tables produced by step 07;
-* `fig_sndlib.png`: figure produced by step 06.
+* `algorithm_summary.csv`, `reversible_share.csv`, `by_beta.csv`,
+  `per_network.csv`, `configuration_A.csv` and `tables.md`: tables
+  produced by step 07;
+* `fig_sndlib.png`: figure produced by step 06;
+* `logs/run.log`: log of the run that produced these results, with time
+  stamps. The run started at 01:08:49 and finished at 01:10:22, about
+  1.5 minutes of wall-clock time with 7 worker processes; the sum of the
+  per-instance times in `summary.csv` is 4.4 minutes. The log was written
+  by an earlier single-file version of the code with the same algorithms,
+  so its messages are in Vietnamese.
 
 Steps 05 to 07 can be rerun without solving the instances again. First
 unpack the instance records from the repository root:
@@ -156,6 +169,38 @@ python experiments/05_aggregate_results.py
 python experiments/06_make_figure.py
 python experiments/07_make_tables.py
 ```
+
+## Verification of the statements
+
+The scripts in `verification/` test the lemmas and reductions of the
+paper on small instances. They do not replace the proofs. Each script
+stops with an `AssertionError` at the first violation and prints a short
+summary when all checks pass. They need only NumPy, SciPy and NetworkX
+(the integer programs are solved with HiGHS) and run in a few seconds.
+Run them from the repository root:
+
+```bash
+python verification/check_shortest_path_lemmas.py
+python verification/check_setcover_reduction.py
+python verification/check_hardness_reduction.py
+python verification/check_cover_formulation.py
+```
+
+* `check_shortest_path_lemmas.py`: on 60 random networks with 8 to 43
+  nodes and unique shortest paths for symmetric weights, checks the
+  contiguity of common arcs, the strong Helly number 3 and the trace
+  degree 2 of the shortest paths, and the example in which three paths
+  are needed.
+* `check_setcover_reduction.py`: checks the set cover construction of
+  the arbitrary-path section in exact rational arithmetic on 1332 cases
+  (148 set families times 9 choices of the surge bound and the margin).
+* `check_hardness_reduction.py`: builds 22 networks of the reduction from
+  independent set (C3 and K4 with subdivided edges, several values of
+  beta and delta) and checks unique routes, the absence of congestion and
+  the value of s*.
+* `check_cover_formulation.py`: on 109 random networks with arbitrary
+  shortest-path routings, checks that the per-arc covering formulation
+  gives the same s* as a general mixed-integer program.
 
 ## License
 

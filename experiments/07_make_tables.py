@@ -8,6 +8,7 @@ Reads <results-dir>/summary.csv and writes to the same folder:
     algorithm_summary.csv   performance of the algorithms per surge bound
     reversible_share.csv    share of reversible instances per (bound, delta, beta)
     per_network.csv         optimal s* per network and surge bound
+    by_beta.csv             reversibility and optimal s* per surge bound and beta
     configuration_A.csv     statistics of the two ways of building A
     tables.md               all of the above with the overall counts
 """
@@ -76,6 +77,27 @@ def reversible_share(frame):
     decided = decided.assign(reversible=decided["status"] == "opt")
     grouped = decided.groupby(["capmode", "delta", "beta"])["reversible"]
     return grouped.agg(share="mean", n="size").reset_index()
+
+
+def by_beta(frame, optimal):
+    usable = frame[frame["status"] != "no_A"]
+    rows = []
+    for (capmode, beta), part in usable.groupby(["capmode", "beta"]):
+        part_optimal = optimal[(optimal["capmode"] == capmode) & (optimal["beta"] == beta)]
+        rows.append(
+            {
+                "capmode": capmode,
+                "beta": beta,
+                "instances": len(part),
+                "reversible": len(part_optimal),
+                "reversible_pct": round(100 * len(part_optimal) / len(part), 1),
+                "networks_reversible": part_optimal["net"].nunique(),
+                "median_s_pairs": part_optimal["s_exact"].median(),
+                "median_s_pct": round(100 * part_optimal["share_of_uncertain"].median(), 2),
+                "uncongested_pct": round(100 * part_optimal["underload"].mean(), 1),
+            }
+        )
+    return pd.DataFrame(rows)
 
 
 def per_network(frame, optimal):
@@ -147,11 +169,13 @@ def main():
     algorithms = algorithm_summary(optimal)
     share = reversible_share(frame)
     networks = per_network(frame, optimal)
+    betas = by_beta(frame, optimal)
     configurations = configuration_a(frame, optimal)
 
     algorithms.to_csv(os.path.join(args.results_dir, "algorithm_summary.csv"), index=False)
     share.to_csv(os.path.join(args.results_dir, "reversible_share.csv"), index=False)
     networks.to_csv(os.path.join(args.results_dir, "per_network.csv"))
+    betas.to_csv(os.path.join(args.results_dir, "by_beta.csv"), index=False)
     configurations.to_csv(os.path.join(args.results_dir, "configuration_A.csv"), index=False)
 
     share_table = share.pivot_table(index=["capmode", "delta"], columns="beta", values="share")
@@ -160,6 +184,7 @@ def main():
     lines += [""]
     lines += block("Algorithms on optimal instances", algorithms.set_index("capmode").T)
     lines += block("Share of reversible instances", (100 * share_table).round(1))
+    lines += block("Results by surge factor beta", betas.set_index(["capmode", "beta"]).T)
     lines += block("Optimal s* per network (% of uncertain ODs)", networks)
     lines += block("Configuration A", configurations.set_index("atype").T)
 

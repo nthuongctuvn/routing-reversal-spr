@@ -1,0 +1,9 @@
+capmode,beta,instances,reversible,reversible_pct,networks_reversible,median_s_pairs,median_s_pct,uncongested_pct
+prop,0.5,360,167,46.4,11,3.0,2.2,100.0
+prop,1.0,360,309,85.8,11,3.0,1.52,100.0
+prop,2.0,360,336,93.3,11,2.0,0.83,0.0
+prop,4.0,360,346,96.1,11,1.0,0.4,0.0
+uniform,0.5,360,51,14.2,5,6.0,8.33,100.0
+uniform,1.0,360,105,29.2,6,4.0,6.06,100.0
+uniform,2.0,360,176,48.9,9,5.0,4.35,90.3
+uniform,4.0,360,266,73.9,9,5.0,3.03,56.4
