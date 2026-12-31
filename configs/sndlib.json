@@ -1,0 +1,58 @@
+{
+ "networks": [
+  "abilene",
+  "polska",
+  "nobel-us",
+  "atlanta",
+  "nobel-germany",
+  "geant",
+  "france",
+  "janos-us",
+  "cost266",
+  "germany50",
+  "ta2"
+ ],
+ "seeds": [
+  1,
+  2
+ ],
+ "atypes": [
+  "ospf",
+  "milp"
+ ],
+ "capmodes": [
+  "uniform",
+  "prop"
+ ],
+ "betas": [
+  0.5,
+  1,
+  2,
+  4
+ ],
+ "deltas": [
+  0.0,
+  0.01,
+  0.02
+ ],
+ "target_mlu_B": 0.4,
+ "solver": "auto",
+ "workers": 7,
+ "threads_per_worker": 4,
+ "soft_mem_gb": 1.0,
+ "nice": 5,
+ "lp_time_limit": 120,
+ "milp_time_limit": 600,
+ "instance_time_budget": 3600,
+ "heuristic_arcs": 10,
+ "compute_phi": true,
+ "ospf_evals": 3000,
+ "ospf_wmax": 20,
+ "k_paths": 8,
+ "rhos": [
+  0.95,
+  0.9,
+  0.8
+ ],
+ "routing_milp_time": 600
+}
